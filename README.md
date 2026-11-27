@@ -42,3 +42,18 @@ node serve.ts
 ```
 
 Screenshots: `?shot=start&seed=1`, `?shot=play&seed=1`, `?shot=end&seed=1`.
+
+## Screenshots
+
+- `1-start.jpg` — the title screen over the farmyard (turkey left, farmer right).
+- `2-play.jpg` — a run in stage 2 (Barn): HUD with score, stage, distance, time and
+  3 lives; the farmer chasing with a `!`, knives flying, corn and hay bales.
+- `3-end.jpg` — the CAUGHT screen after the farmer catches the turkey.
+
+## Balance notes
+
+- The farmer is slower than the turkey (185–250 vs 300) but cuts corners, so a
+  straight run to the gate gets caught; dodging and dashing through him is the way.
+- Knives are telegraphed by a red `!` at the edge 0.55s before they fly.
+- The oven's burn range is drawn as a dashed ring; the heat ring around the turkey
+  shows how close it is to burning.

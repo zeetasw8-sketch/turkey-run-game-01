@@ -75,10 +75,10 @@ export function createWorld(random) {
     corn.length = 0;
     for (let i = 0; i < n; i++) {
       corn.push({
-        x: 140 + random.next() * (FIELD.width - 320),
-        y: 60 + random.next() * (FIELD.height - 120),
-        golden: random.next() < CORN.goldenChance,
-        bob: random.next() * 6.28,
+        x: 140 + random() * (FIELD.width - 320),
+        y: 60 + random() * (FIELD.height - 120),
+        golden: random() < CORN.goldenChance,
+        bob: random() * 6.28,
       });
     }
   }
@@ -197,9 +197,9 @@ export function createWorld(random) {
     } else {
       farmer.wander -= dt;
       if (farmer.wander <= 0 || Math.hypot(farmer.tx - farmer.x, farmer.ty - farmer.y) < 24) {
-        farmer.tx = 150 + random.next() * (FIELD.width - 300);
-        farmer.ty = 70 + random.next() * (FIELD.height - 140);
-        farmer.wander = 2 + random.next() * 2;
+        farmer.tx = 150 + random() * (FIELD.width - 300);
+        farmer.ty = 70 + random() * (FIELD.height - 140);
+        farmer.wander = 2 + random() * 2;
       }
       const d = Math.hypot(farmer.tx - farmer.x, farmer.ty - farmer.y) || 1;
       fx = (farmer.tx - farmer.x) / d;
@@ -228,14 +228,14 @@ export function createWorld(random) {
     // --- Knives: a warning flash at the edge, then the blade flies across. ---
     knifeTimer -= dt;
     if (knifeTimer <= 0) {
-      knifeTimer = KNIFE.interval[stage] * (0.8 + random.next() * 0.4);
-      const edge = Math.floor(random.next() * 4);
-      const sp = KNIFE.speed[stage] * (0.9 + random.next() * 0.2);
+      knifeTimer = KNIFE.interval[stage] * (0.8 + random() * 0.4);
+      const edge = Math.floor(random() * 4);
+      const sp = KNIFE.speed[stage] * (0.9 + random() * 0.2);
       let k;
-      if (edge === 0) k = { x: -40, y: 60 + random.next() * 600, vx: sp, vy: 0 };
-      else if (edge === 1) k = { x: FIELD.width + 40, y: 60 + random.next() * 600, vx: -sp, vy: 0 };
-      else if (edge === 2) k = { x: 60 + random.next() * 1160, y: -40, vx: 0, vy: sp };
-      else k = { x: 60 + random.next() * 1160, y: FIELD.height + 40, vx: 0, vy: -sp };
+      if (edge === 0) k = { x: -40, y: 60 + random() * 600, vx: sp, vy: 0 };
+      else if (edge === 1) k = { x: FIELD.width + 40, y: 60 + random() * 600, vx: -sp, vy: 0 };
+      else if (edge === 2) k = { x: 60 + random() * 1160, y: -40, vx: 0, vy: sp };
+      else k = { x: 60 + random() * 1160, y: FIELD.height + 40, vx: 0, vy: -sp };
       warnings.push({ x: k.x, y: k.y, vx: k.vx, vy: k.vy, t: KNIFE.warnTime });
     }
     for (let i = warnings.length - 1; i >= 0; i--) {
@@ -275,9 +275,9 @@ export function createWorld(random) {
         events.push(c.golden ? EVENT_CORN_GOLD : EVENT_CORN);
         corn.splice(i, 1);
         corn.push({
-          x: 140 + random.next() * (FIELD.width - 320),
-          y: 60 + random.next() * (FIELD.height - 120),
-          golden: random.next() < CORN.goldenChance,
+          x: 140 + random() * (FIELD.width - 320),
+          y: 60 + random() * (FIELD.height - 120),
+          golden: random() < CORN.goldenChance,
           bob: 0,
         });
       }
